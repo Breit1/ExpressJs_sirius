@@ -1,46 +1,106 @@
-# Express.js Backend
+# Website Builder API
 
-Простой пустой проект на Express.js для быстрого старта разработки.
+Backend для конструктора сайтов - простой API для создания и управления веб-сайтами.
 
-## Установка
+## 🚀 Запуск
 
 ```bash
 npm install
-```
-
-## Запуск
-
-```bash
 npm start
 ```
 
-Или для разработки:
+Сервер запустится на `http://localhost:3000`
 
-```bash
-npm run dev
+## 📋 Основной функционал
+
+- Регистрация и авторизация пользователей
+- Создание и редактирование проектов сайтов
+- Управление страницами и контентом
+- Загрузка изображений
+- Публикация готовых сайтов
+
+## 🗄 База данных
+
+### Основные таблицы:
+
+**Users** - пользователи системы
+```
+id, email, password, name, created_at
 ```
 
-Сервер запустится на порту 3000. Откройте в браузере: http://localhost:3000
-
-## API Endpoints
-
-- `GET /` - Приветственное сообщение
-- `GET /api/health` - Проверка работоспособности API
-
-## Структура проекта
-
+**Projects** - проекты сайтов
 ```
-express-backend/
-├── package.json       # Конфигурация проекта и зависимости
-├── index.js           # Основной файл сервера
-└── README.md          # Документация проекта
+id, user_id, name, subdomain, settings, created_at
 ```
 
-## Следующие шаги
+**Pages** - страницы сайта
+```
+id, project_id, name, slug, content, is_published
+```
 
-1. Добавьте дополнительные маршруты в `index.js`
-2. Создайте папку `routes/` для организации маршрутов
-3. Добавьте middleware для логирования, CORS и др.
-4. Подключите базу данных (MongoDB, PostgreSQL, etc.)
-5. Добавьте аутентификацию и авторизацию
+**Media** - загруженные файлы
+```
+id, user_id, filename, file_path, file_size
+```
 
+## 🛣 API Маршруты
+
+### Авторизация
+```
+POST /api/auth/register    # Регистрация
+POST /api/auth/login       # Вход
+```
+
+### Проекты
+```
+GET    /api/projects       # Список проектов
+POST   /api/projects       # Создать проект
+GET    /api/projects/:id   # Получить проект
+PUT    /api/projects/:id   # Обновить проект
+DELETE /api/projects/:id   # Удалить проект
+```
+
+### Страницы
+```
+GET    /api/projects/:id/pages        # Страницы проекта
+POST   /api/projects/:id/pages        # Создать страницу
+PUT    /api/projects/:id/pages/:page  # Обновить страницу
+DELETE /api/projects/:id/pages/:page  # Удалить страницу
+```
+
+### Медиа
+```
+POST   /api/media/upload   # Загрузить файл
+GET    /api/media          # Список файлов
+DELETE /api/media/:id      # Удалить файл
+```
+
+## 🔧 Технологии
+
+- Node.js + Express.js
+- PostgreSQL
+- JWT для авторизации
+- Multer для загрузки файлов
+
+## 📁 Структура
+
+```
+src/
+├── controllers/    # Обработчики запросов
+├── models/         # Модели БД
+├── routes/         # Маршруты API
+├── middleware/     # Промежуточные функции
+└── utils/          # Вспомогательные функции
+```
+
+## ⚙️ Настройка
+
+Создайте `.env` файл:
+```env
+PORT=3000
+DB_HOST=localhost
+DB_NAME=website_builder
+DB_USER=postgres
+DB_PASSWORD=password
+JWT_SECRET=your-secret-key
+```
